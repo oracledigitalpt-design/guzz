@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="GUZZ. Cinco hoodies oversized numa experiência LIVEON Fashion.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preload" as="image" href="assets/campaign.webp" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="assets/campaign-mobile.webp" media="(max-width: 700px)">
+  <link rel="preload" as="font" href="fonts/barlow-condensed-latin-900-normal.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="liveon/liveon-receipt.css?v=1">
+  <link rel="stylesheet" href="style.css?v=1">
+  <script defer src="liveon/liveon-receipt.js?v=1"></script>
+  <script type="module" src="app.js?v=1"></script>
+  <title>GUZZ — LIVEON Fashion Experience</title>
+</head>
+<body>
+  <header class="masthead">
+    <a class="wordmark" href="#inicio" aria-label="GUZZ, início">GUZZ</a>
+    <a class="nav-collection" href="#colecao">Coleção</a>
+    <button id="bag-button" type="button" aria-label="Saco, 0 artigos">Saco <b id="bag-count">0</b></button>
+  </header>
+  <main>
+    <section class="campaign" id="inicio" aria-labelledby="brand-title">
+      <picture class="campaign-picture">
+        <source media="(max-width: 700px)" srcset="assets/campaign-mobile.webp">
+        <img src="assets/campaign.webp" alt="" fetchpriority="high" width="1536" height="1024">
+      </picture>
+      <div class="campaign-title">
+        <p>Drop 01</p>
+        <h1 id="brand-title">GUZZ</h1>
+      </div>
+      <div class="campaign-foot">
+        <a class="link-button" id="enter" href="#colecao">Explorar coleção</a>
+        <div id="liveon-swipe-cue" class="swipe-cue" aria-hidden="true"><i></i><span>Desliza para cima</span></div>
+        <span class="campaign-credit">LIVEON Fashion Experience</span>
+      </div>
+    </section>
+    <section class="collection" id="colecao" aria-labelledby="rail-title">
+      <div id="rail-view">
+        <div class="section-head">
+          <div><p class="label">Drop 01</p><h2 id="rail-title" tabindex="-1">A coleção</h2></div>
+          <p>Hoodies oversized<br>Cinco cores</p>
+        </div>
+        <div id="rack" class="rack" role="group" aria-label="Expositor horizontal. Arrasta ou utiliza as setas." tabindex="0">
+          <div class="track" aria-hidden="true"></div>
+          <div id="pieces"></div>
+        </div>
+        <div class="rail-ledger">
+          <div class="rail-selection"><span id="rail-number">01 / 05</span><h3 id="rail-name">Obsidian Black</h3></div>
+          <div class="rail-buttons">
+            <button type="button" id="prev" aria-label="Peça anterior">‹</button>
+            <button type="button" id="next" aria-label="Peça seguinte">›</button>
+          </div>
+          <button type="button" id="open-product" class="dark-button">Ver peça</button>
+        </div>
+      </div>
+      <section id="product" class="product" aria-labelledby="product-name" hidden>
+        <button type="button" id="back" class="link-button">Voltar ao expositor</button>
+        <div class="product-grid">
+          <div id="product-visual" class="product-visual">
+            <p class="product-bg" aria-hidden="true">GUZZ</p>
+            <img id="product-image" alt="" draggable="false">
+            <nav id="view-switch" aria-label="Perspetivas da peça">
+              <button type="button" data-view="front">Frente</button>
+              <button type="button" data-view="back">Costas</button>
+              <button type="button" data-view="side">3/4</button>
+              <button type="button" data-view="macro">Detalhe</button>
+            </nav>
+          </div>
+          <div class="product-copy">
+            <p class="label">Drop 01 · Hoodie oversized</p>
+            <h2 id="product-name" tabindex="-1"></h2>
+            <p id="price"></p>
+            <div class="colors" id="colors" role="group" aria-label="Cor"></div>
+            <p class="description">Corte amplo, ombros descaídos e capuz duplo. Felpa de algodão encorpada, com punhos e bainha canelados.</p>
+            <p class="spec">Composição proposta · 100% algodão, 460 g/m²</p>
+            <div class="sizes" id="sizes" role="group" aria-label="Tamanho">
+              <button type="button" aria-pressed="false">XS</button><button type="button" aria-pressed="false">S</button><button type="button" aria-pressed="false">M</button><button type="button" aria-pressed="false">L</button><button type="button" aria-pressed="false">XL</button>
+            </div>
+            <button id="add" type="button" class="dark-button" disabled>Seleciona um tamanho</button>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+  <footer class="footer"><p>Demonstração · Preços e especificações ilustrativos</p><p>Original by PLUGUZ.</p></footer>
+  <dialog id="bag" aria-labelledby="bag-title">
+    <header class="bag-head"><h2 id="bag-title">O teu saco</h2><button id="close" type="button" aria-label="Fechar saco" autofocus>×</button></header>
+    <div id="bag-items"></div>
+    <div id="bag-checkout" hidden>
+      <p class="bag-total"><span>Total</span><strong id="total"></strong></p>
+      <p class="bag-note">Finalização demonstrativa, sem pagamento ou envio.</p>
+      <button id="checkout" type="button" class="dark-button">Finalizar demonstração</button>
+    </div>
+  </dialog>
+  <p id="status" role="status" class="visually-hidden"></p>
+</body>
+</html>
