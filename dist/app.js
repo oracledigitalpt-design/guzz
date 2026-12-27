@@ -150,6 +150,11 @@ byId('prev').addEventListener('click', () => rail.select(index - 1));
 byId('next').addEventListener('click', () => rail.select(index + 1));
 byId('open-product').addEventListener('click', openProduct);
 byId('back').addEventListener('click', backToRail);
+document.querySelector('.nav-collection').addEventListener('click', (event) => {
+  if (productView.hidden) return;
+  event.preventDefault();
+  backToRail();
+});
 for (const button of byId('view-switch').children) {
   button.addEventListener('click', () => {
     const next = button.dataset.view;

@@ -106,8 +106,8 @@ export function mountRack(root, layers, { initial, onSelect, onOpen, reduced }) 
 
   window.addEventListener('pointerup', (event) => release(event, false));
   window.addEventListener('pointercancel', (event) => release(event, true));
-  layers.forEach((layer, layerIndex) => layer.addEventListener('click', () => {
-    if (suppressClick) return;
+  layers.forEach((layer, layerIndex) => layer.addEventListener('click', (event) => {
+    if (suppressClick && event.detail !== 0) return;
     if (index === layerIndex) onOpen();
     else select(layerIndex);
   }));

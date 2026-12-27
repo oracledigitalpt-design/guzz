@@ -124,7 +124,7 @@ dialog.liveon-receipt{background:radial-gradient(ellipse at 50% 38%,#464843,#181
   #open-product{grid-column:1/-1;width:100%}
   .product{padding:4px var(--edge) 24px}
   .product-grid{grid-template-columns:1fr;gap:14px}
-  .product-visual{height:clamp(220px,37svh,430px)}
+  .product-visual{height:clamp(205px,33svh,410px)}
   .product-bg{top:43%;font-size:min(44vw,250px)}
   #product-image{width:95%;margin:auto}
   #product-image[data-view=macro]{width:69%}
