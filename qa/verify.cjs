@@ -31,27 +31,53 @@ async function verify(browser, options, label, allVariants = false) {
   await page.waitForFunction(() => getComputedStyle(document.querySelector('#liveon-swipe-cue')).visibility === 'hidden');
   await image('02-expositor');
   await measure();
-  const box = await page.locator('#rack').boundingBox();
-  const x = box.x + box.width / 2;
-  const y = box.y + box.height * .5;
-  const dx = box.width * (options.isMobile ? .44 : .18);
-  if (options.hasTouch && browser.browserType().name() === 'chromium') {
-    const client = await page.context().newCDPSession(page);
-    await client.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x,y}]});
-    for (let step = 1; step <= 8; step++) {
-      await client.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x:x-dx*step/8,y}]});
+  async function gesture(selector, horizontal, vertical = 0) {
+    const target = page.locator(selector);
+    await target.scrollIntoViewIfNeeded();
+    const box = await target.boundingBox();
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height * .45;
+    const dx = box.width * horizontal;
+    const dy = box.height * vertical;
+    if (options.hasTouch && browser.browserType().name() === 'chromium') {
+      const client = await page.context().newCDPSession(page);
+      await client.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x,y}]});
+      for (let step = 1; step <= 8; step++) {
+        await client.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x:x+dx*step/8,y:y+dy*step/8}]});
+      }
+      await client.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
+      await client.detach();
+    } else {
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x+dx, y+dy, {steps:14});
+      await page.mouse.up();
     }
-    await client.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
-    await client.detach();
-  } else {
-    await page.mouse.move(x, y);
-    await page.mouse.down();
-    await page.mouse.move(x-dx, y, {steps:14});
-    await page.mouse.up();
   }
-  assert.notEqual(await page.locator('#rail-name').textContent(), 'Forest Green');
+
+  const railIndex = async () => colors.indexOf(await page.locator('#rail-name').textContent());
+  const travel = options.isMobile ? .44 : .18;
+  await gesture('#rack', -travel);
+  const forward = await railIndex();
+  assert(forward > 2);
+  assert.equal(await page.locator('#product').isVisible(), false);
+  await gesture('#rack', travel);
+  const backward = await railIndex();
+  assert(backward < forward);
+  await gesture('#rack', 0, -.26);
+  assert.equal(await railIndex(), backward);
   await page.locator('#rack').focus();
-  await page.keyboard.press('ArrowLeft');
+  for (let step = 0; step < 5; step++) await page.keyboard.press('ArrowLeft');
+  assert.equal(await railIndex(), 0);
+  assert.equal(await page.locator('#prev').isDisabled(), true);
+  await page.locator('#next').click();
+  assert.equal(await railIndex(), 1);
+  await page.locator('#rack').focus();
+  for (let step = 0; step < 5; step++) await page.keyboard.press('ArrowRight');
+  assert.equal(await railIndex(), 4);
+  assert.equal(await page.locator('#next').isDisabled(), true);
+  await page.locator('#prev').click();
+  assert.equal(await railIndex(), 3);
   await page.locator('#open-product').click();
   assert.equal(await page.locator('#product').isVisible(), true);
   await color('Forest Green').click();
@@ -59,6 +85,15 @@ async function verify(browser, options, label, allVariants = false) {
   assert.equal(await page.locator('#add').isDisabled(), true);
   await page.waitForFunction(() => document.querySelector('#product-image').naturalWidth > 0);
   await image('03-produto');
+  await gesture('#product-visual', -.28);
+  assert.match(await page.locator('#product-image').getAttribute('src'), /forest-back/);
+  await gesture('#product-visual', .28);
+  assert.match(await page.locator('#product-image').getAttribute('src'), /forest-front/);
+  await page.locator('#back').click();
+  const forest = page.getByRole('button', {name:'Forest Green',exact:true}).filter({visible:true});
+  await forest.locator('.garment').click();
+  assert.equal(await page.locator('#product').isVisible(), true);
+
   await page.getByRole('button', {name:'Costas', exact:true}).click();
   assert.match(await page.locator('#product-image').getAttribute('src'), /forest-back/);
   await page.waitForFunction(() => document.querySelector('#product-image').complete);
@@ -87,6 +122,8 @@ async function verify(browser, options, label, allVariants = false) {
   await page.locator('.liveon-receipt[open]').waitFor();
   assert.match(await page.locator('.lr-line').textContent(), /1 × .*Forest Green · M/);
   assert.match(await page.locator('.lr-total strong').textContent(), /89,00/);
+  await page.locator('.lr-back').focus();
+  assert.equal(await page.locator('.lr-back').evaluate(el => getComputedStyle(el).outlineStyle), 'none');
   await image('07-talao');
   await page.locator('.lr-send').click();
   assert.match(await page.locator('.lr-status').textContent(), /Demonstração concluída/);
